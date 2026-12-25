@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="8dp"
+        android:background="@color/panel">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="‹ Back" />
+        <TextView android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:ellipsize="end" android:maxLines="1"
+            android:textColor="@color/text" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="10dp" app:singleSelection="true" app:selectionRequired="true"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+        <com.google.android.material.button.MaterialButton android:id="@+id/tabOverview"
+            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Overview" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/tabRequest"
+            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Request" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/tabResponse"
+            style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Response" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:id="@+id/scrOverview" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:id="@+id/tvOverview" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:padding="14dp" android:fontFamily="monospace"
+                android:textColor="@color/text" android:textSize="12sp" android:textIsSelectable="true" />
+        </ScrollView>
+        <ScrollView android:id="@+id/scrRequest" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/tvReqHeaders" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:textColor="@color/accent" android:textSize="12sp" android:textIsSelectable="true" />
+                <TextView android:id="@+id/tvReqBody" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:fontFamily="monospace" android:textColor="@color/text" android:textSize="12sp"
+                    android:textIsSelectable="true" />
+            </LinearLayout>
+        </ScrollView>
+        <ScrollView android:id="@+id/scrResponse" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/tvResHeaders" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:textColor="@color/accent" android:textSize="12sp" android:textIsSelectable="true" />
+                <ImageView android:id="@+id/ivImage" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:adjustViewBounds="true" android:visibility="gone" android:contentDescription="@null" />
+                <TextView android:id="@+id/tvResBody" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:fontFamily="monospace" android:textColor="@color/text" android:textSize="12sp"
+                    android:textIsSelectable="true" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="8dp" android:background="@color/panel">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCurl"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Copy cURL" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnUrl"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Copy URL" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCopyBody"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Copy body" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBody"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Save body" />
+    </LinearLayout>
+</LinearLayout>
