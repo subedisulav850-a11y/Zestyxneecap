@@ -1,0 +1,6 @@
+id=zesty_capture_proxy
+name=Zesty Capture Proxy
+version=v1.0.0
+versionCode=1
+author=Zesty
+description=Installs the Zesty Capture Proxy CA into the system trust store (systemless) so captured apps trust it. Works with Magisk, KernelSU and APatch.
