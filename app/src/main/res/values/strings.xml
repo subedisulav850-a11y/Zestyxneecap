@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zesty X Proxy</string>
+    <string name="nav_capture">Capture</string>
+    <string name="nav_sessions">Sessions</string>
+    <string name="nav_settings">Settings</string>
+    <string name="select_app">Select app</string>
+    <string name="start_capture">START CAPTURE</string>
+    <string name="stop_capture">STOP CAPTURE</string>
+    <string name="no_app">No app selected</string>
+    <string name="filter_hint">Filter by host, path, method, status…</string>
+    <string name="empty_flows">No requests yet.\nPick an app, start capture, then use the app.</string>
+    <string name="empty_sessions">No saved sessions yet.</string>
+    <string name="nav_packets">Packets</string>
+    <string name="nav_decoder">Decoder</string>
+    <string name="start_sniff">START SNIFFING</string>
+    <string name="stop_sniff">STOP SNIFFING</string>
+    <string name="empty_packets">No packets yet.\nPick an interface and start sniffing.</string>
+    <string name="decoder_hint">Paste hex (spaces ok) or base64…</string>
+    <string name="paste">Paste</string>
+    <string name="clear">Clear</string>
+    <string name="decode">Decode</string>
+    <string name="copy">Copy</string>
+    <string name="save">Save</string>
+</resources>
