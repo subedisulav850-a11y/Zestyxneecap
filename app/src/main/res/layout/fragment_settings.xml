@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingBottom="24dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="120dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:src="@drawable/img_settings" android:contentDescription="@null" />
+        <View android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/grad_bottom" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start" android:padding="14dp" android:text="Settings"
+            android:textColor="@color/text" android:textSize="20sp" android:textStyle="bold" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card" android:orientation="vertical" android:padding="14dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="SUPERUSER" android:textColor="@color/accent" android:textSize="12sp"
+            android:textStyle="bold" android:letterSpacing="0.1" />
+        <TextView android:id="@+id/tvRootStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="checking…"
+            android:textColor="@color/text" android:textSize="13sp" android:textIsSelectable="true" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnRoot"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Request / re-check root" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card" android:orientation="vertical" android:padding="14dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="CERTIFICATE AUTHORITY" android:textColor="@color/accent" android:textSize="12sp"
+            android:textStyle="bold" android:letterSpacing="0.1" />
+        <TextView android:id="@+id/tvCaInfo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text=""
+            android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace" android:textIsSelectable="true" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCaRuntime"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trust CA now (root, until reboot)" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnModuleInstall"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Install Magisk / KernelSU module (persistent)" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnModuleZip"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Export module .zip" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCaExport"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Export CA .crt" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCaUser"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Open security settings (user CA)" />
+        <TextView android:id="@+id/tvCaHelp" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Apps targeting Android 7+ ignore user-installed CAs. For HTTPS capture use the system install (runtime or module) and restart the target app."
+            android:textColor="@color/muted" android:textSize="11sp" android:textIsSelectable="true" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card" android:orientation="vertical" android:padding="14dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="CAPTURE OPTIONS" android:textColor="@color/accent" android:textSize="12sp"
+            android:textStyle="bold" android:letterSpacing="0.1" />
+        <EditText android:id="@+id/etPorts" android:layout_width="match_parent" android:layout_height="44dp"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_input"
+            android:hint="Ports, e.g. 80,443,8080,8443" android:inputType="text" android:maxLines="1"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:textColor="@color/text"
+            android:textColorHint="@color/muted" android:textSize="13sp" android:autofillHints="" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSavePorts"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Save ports" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swMitm"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:text="Decrypt HTTPS (MITM)" android:textColor="@color/text" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swQuic"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Block QUIC / HTTP3 (forces TCP)" android:textColor="@color/text" />
+        <EditText android:id="@+id/etMaxBody" android:layout_width="match_parent" android:layout_height="44dp"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_input"
+            android:hint="Max stored body (MB)" android:inputType="number" android:maxLines="1"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:textColor="@color/text"
+            android:textColorHint="@color/muted" android:textSize="13sp" android:autofillHints="" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveBody"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Save body limit" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card" android:gravity="center_vertical"
+        android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="64dp" android:layout_height="64dp" android:scaleType="centerCrop"
+            android:src="@drawable/img_about" android:contentDescription="@null" />
+        <TextView android:id="@+id/tvAbout" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="12dp"
+            android:text="Zesty Capture Proxy" android:textColor="@color/muted" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>
