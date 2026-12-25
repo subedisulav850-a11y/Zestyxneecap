@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/panel" android:orientation="vertical" android:padding="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="RAW TCP / UDP PACKET CAPTURE" android:textColor="@color/accent"
+            android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Engine: VPN (no root)" android:textColor="@color/text" android:textSize="12sp" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnPickAppPkt"
+                style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content"
+                android:layout_height="40dp" android:text="All apps" android:textSize="11sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="horizontal">
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swTcp"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:checked="true" android:text="TCP" android:textColor="@color/p_tcp" android:textSize="12sp" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swUdp"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:checked="true" android:text="UDP" android:textColor="@color/p_udp" android:textSize="12sp" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSniff"
+            android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp"
+            android:text="@string/start_sniff" android:textStyle="bold" />
+        <TextView android:id="@+id/tvSniffStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text=""
+            android:textColor="@color/muted" android:textSize="12sp" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPackets"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="4dp" />
+        <TextView android:id="@+id/tvEmptyPkt" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center"
+            android:text="@string/empty_packets" android:textColor="@color/muted" android:textSize="13sp" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="8dp" android:background="@color/panel">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnExportPcap"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Export .pcap" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnToZesty"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="To ZestyXProxy" />
+    </LinearLayout>
+</LinearLayout>
