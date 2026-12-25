@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Decoder" android:textColor="@color/text" android:textSize="17sp" android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/decModeGroup"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleSelection="true" app:selectionRequired="true"
+            xmlns:app="http://schemas.android.com/apk/res-auto">
+            <com.google.android.material.button.MaterialButton android:id="@+id/modeSmart"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content"
+                android:layout_height="36dp" android:minWidth="0dp" android:paddingStart="10dp"
+                android:paddingEnd="10dp" android:text="Auto" android:textSize="11sp" android:checked="true" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/modeHex"
+                style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content"
+                android:layout_height="36dp" android:minWidth="0dp" android:paddingStart="10dp"
+                android:paddingEnd="10dp" android:text="Plain hex" android:textSize="11sp" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="UDP GAME-PROTOCOL SESSION (TEA key + layout mask)" android:textColor="@color/accent"
+            android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.06" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <EditText android:id="@+id/etUdpKey" android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="3" android:background="@drawable/bg_input"
+                android:hint="32-hex TEA key" android:inputType="text" android:maxLines="1"
+                android:paddingStart="10dp" android:paddingEnd="10dp" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="12sp" android:fontFamily="monospace"
+                android:autofillHints="" />
+            <EditText android:id="@+id/etUdpMask" android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="1" android:layout_marginStart="8dp" android:background="@drawable/bg_input"
+                android:hint="mask" android:inputType="text" android:maxLines="1" android:maxLength="5"
+                android:paddingStart="10dp" android:paddingEnd="10dp" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="12sp" android:fontFamily="monospace"
+                android:autofillHints="" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveUdpSession"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Save session" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="Blank mask = brute-force every header layout per packet (slower, still correct). Used by the Decode button on UDP rows in the Packets tab."
+            android:textColor="@color/muted" android:textSize="11sp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/inputBox"
+        android:layout_width="match_parent" android:layout_height="96dp"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_input" android:gravity="top|start"
+        android:hint="@string/decoder_hint" android:inputType="textMultiLine"
+        android:padding="10dp" android:textColor="@color/text" android:textColorHint="@color/muted"
+        android:textSize="12sp" android:fontFamily="monospace" android:autofillHints="" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_margin="12dp" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPaste"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/paste" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClearDec"
+            style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp"
+            android:text="@string/clear" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDecode"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="@string/decode" android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:text=""
+        android:textColor="@color/muted" android:textSize="12sp" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/summaryBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:fontFamily="monospace"
+                android:textColor="@color/accent" android:textSize="12sp" android:textIsSelectable="true" />
+            <TextView android:id="@+id/outputBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp" android:fontFamily="monospace"
+                android:textColor="@color/text" android:textSize="11sp" android:textIsSelectable="true" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="8dp" android:background="@color/panel">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCopyDec"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/copy" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveDec"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/save" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnToZestyDec"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="To ZestyXProxy" />
+    </LinearLayout>
+</LinearLayout>
