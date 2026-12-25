@@ -1,0 +1,15 @@
+#!/sbin/sh
+# Minimal self-contained installer (no dependency on Magisk's module_installer.sh).
+OUTFD=$2
+ZIPFILE=$3
+ui_print() { echo "ui_print $1" > /proc/self/fd/$OUTFD; echo "ui_print" > /proc/self/fd/$OUTFD; }
+MODID=zesty_capture_proxy
+MODDIR=/data/adb/modules/$MODID
+ui_print "- Installing Zesty Capture Proxy module"
+mkdir -p "$MODDIR"
+unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$MODDIR" >&2
+chmod 755 "$MODDIR/service.sh"
+chmod -R 644 "$MODDIR/system/etc/security/cacerts"/* 2>/dev/null
+chown -R 0:0 "$MODDIR"
+chmod 755 "$MODDIR/system" "$MODDIR/system/etc" "$MODDIR/system/etc/security" "$MODDIR/system/etc/security/cacerts"
+ui_print "- Done. Reboot to activate."
