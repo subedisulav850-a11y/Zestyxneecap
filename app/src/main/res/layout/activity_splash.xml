@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <ImageView
+        android:id="@+id/splashBg"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:alpha="0.55"
+        android:src="@drawable/img_splash"
+        android:contentDescription="@null" />
+
+    <View android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/grad_bottom" />
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:gravity="center_horizontal" android:orientation="vertical"
+        android:paddingStart="32dp" android:paddingEnd="32dp" android:paddingBottom="72dp">
+
+        <ImageView
+            android:id="@+id/splashLogo"
+            android:layout_width="104dp" android:layout_height="104dp"
+            android:src="@drawable/logo" android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="ZESTY CAPTURE PROXY"
+            android:textColor="@color/text" android:textSize="20sp" android:textStyle="bold"
+            android:letterSpacing="0.12" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="HTTP / HTTPS traffic capture · root"
+            android:textColor="@color/muted" android:textSize="12sp" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/splashProgress"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:indeterminate="true"
+            app:indicatorColor="@color/accent" app:trackColor="@color/border"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        <TextView
+            android:id="@+id/splashStatus"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:text="Starting…"
+            android:textColor="@color/muted" android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>
